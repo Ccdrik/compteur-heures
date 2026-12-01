@@ -1,6 +1,6 @@
 
 
-import type { Heure } from './types.ts';
+import type { Heure, Periode } from './types.ts';
 
 
 export function convertirEnMinutes(horaire: Heure): number {
@@ -18,6 +18,14 @@ export function convertirEnHeures(minutes: number): Heure {
     const heuresEnString = String(heures).padStart(2, "0");
     const minutesRestantesEnString = String(minutesRestantes).padStart(2, "0");
     return (`${heuresEnString}:${minutesRestantesEnString}`);
+
+}
+
+export function calculPresence(presence: Periode): number {
+    const entreeEnMinutes= convertirEnMinutes(presence.entree);
+    const sortieEnMinutes= convertirEnMinutes(presence.sortie);
+    const tempsDePresence = sortieEnMinutes-entreeEnMinutes;
+    return (tempsDePresence);
 
 }
 
